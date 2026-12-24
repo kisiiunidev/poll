@@ -1,7 +1,7 @@
+from flask import Flask, jsonify, render_template
 import threading
 import time
 import requests
-from flask import Flask, jsonify, render_template
 from random import choice
 
 app = Flask(__name__)
@@ -52,14 +52,15 @@ def index():
     return jsonify(snapshot)
 
 
-if __name__ == "__main__":
-    stop_event = threading.Event()
-    worker = threading.Thread(
+stop_event = threading.Event()
+worker = threading.Thread(
         target=poll_api,
         args=(stop_event,),
         daemon=True,
     )
-    worker.start()
+worker.start()
+
+if __name__ == "__main__":
 
     try:
         app.run(host="127.0.0.1", port=5000, debug=True, use_reloader=False)
