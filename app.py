@@ -1,7 +1,7 @@
 import threading
 import time
 import requests
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from random import choice
 
 app = Flask(__name__)
@@ -40,6 +40,10 @@ def poll_api(stop_event: threading.Event) -> None:
             stop_event.wait(choice([i for i in range(15, 50)]))  # Randomized wait to avoid thundering herd
     finally:
         session.close()
+
+@app.route("/status")
+def status():
+    return render_template("index.html")
 
 @app.route("/")
 def index():
