@@ -22,7 +22,7 @@ def poll_api(stop_event: threading.Event) -> None:
     try:
         while not stop_event.is_set():
             try:
-                response = session.get(API_URL, timeout=REQUEST_TIMEOUT_SECONDS, headers={"Accept": "application/json", "User-Agent": "SafeChat-API-Poller/1.0"})
+                response = session.get(API_URL, timeout=REQUEST_TIMEOUT_SECONDS, headers={"Accept": "application/json"})
                 response.raise_for_status()
                 payload = response.json()
                 
